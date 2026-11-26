@@ -4,9 +4,6 @@ include_personal_inbox:
 unified_inbox_name:
   default: ""
   description: "Name of the unified inbox in the messages menu. Leave empty for the default (\"All inboxes\")."
-personal_inbox_name:
-  default: ""
-  description: "Tag label for messages from the personal inbox. Leave empty for the default (\"Personal\")."
 show_in_messages_dropdown:
   default: true
   description: "Add the unified inbox to the inbox dropdown on the messages page. Disable if the messages page breaks."
