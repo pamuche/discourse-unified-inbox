@@ -1,0 +1,11 @@
+// Each topic row is its own CSS grid whose columns size to the content,
+// so the group tags drift. Fix the columns and pin the tags to the right.
+.unified-inbox .topic-list-item {
+  grid-template-columns: minmax(0, 1fr) auto;
+
+  .link-bottom-line {
+    grid-column: 2 / 3;
+    justify-self: end;
+    justify-content: flex-end;
+  }
+}
