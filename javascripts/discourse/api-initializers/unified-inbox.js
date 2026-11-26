@@ -2,17 +2,19 @@ import { apiInitializer } from "discourse/lib/api";
 import { i18n } from "discourse-i18n";
 
 export default apiInitializer("1.8.0", (api) => {
-  if (!api.getCurrentUser()) {
+  const user = api.getCurrentUser();
+  if (!user) {
     return;
   }
-  try {
-    api.addUserMessagesNavigationDropdownRow(
-      "userPrivateMessages.unified",
-      settings.unified_inbox_name || i18n(themePrefix("unified_inbox.title")),
-      "inbox"
-    );
-  } catch (e) {
-    // eslint-disable-next-line no-console
-    console.warn("[unified-inbox] could not add nav row", e);
-  }
+  const name =
+    settings.unified_inbox_name || i18n(themePrefix("unified_inbox.title"));
+
+  // Sidebar link (the core messages dropdown can't take custom rows safely).
+  api.addCommunitySectionLink({
+    name: "unified-inbox",
+    href: `/u/${encodeURIComponent(user.username)}/messages/unified`,
+    title: name,
+    text: name,
+    icon: "inbox",
+  });
 });
