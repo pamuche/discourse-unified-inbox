@@ -10,3 +10,14 @@ show_in_messages_dropdown:
 show_in_sidebar:
   default: true
   description: "Add a link to the unified inbox in the sidebar community section."
+sidebar_placement:
+  type: enum
+  default: community
+  choices:
+    - community
+    - inbox_section_top
+    - inbox_section_bottom
+  description: "Where the sidebar link goes: the community section, or the top/bottom of the inbox section (from the group-inboxes-in-sidebar component)."
+inbox_section_name:
+  default: "inbox-section"
+  description: "data-section-name of the sidebar section that lists the inboxes."

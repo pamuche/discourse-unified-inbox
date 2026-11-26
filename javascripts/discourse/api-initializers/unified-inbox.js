@@ -1,5 +1,6 @@
 import { apiInitializer } from "discourse/lib/api";
 import { i18n } from "discourse-i18n";
+import { injectIntoInboxSection } from "../lib/inbox-section-link";
 
 export default apiInitializer("1.8.0", (api) => {
   const user = api.getCurrentUser();
@@ -27,10 +28,22 @@ export default apiInitializer("1.8.0", (api) => {
   if (!settings.show_in_sidebar) {
     return;
   }
+  const href = `/u/${encodeURIComponent(user.username)}/messages/unified`;
+
+  if (settings.sidebar_placement !== "community") {
+    injectIntoInboxSection(api, {
+      href,
+      name,
+      sectionName: settings.inbox_section_name,
+      position: settings.sidebar_placement === "inbox_section_top" ? "top" : "bottom",
+    });
+    return;
+  }
+
   // Sidebar link in the community section.
   api.addCommunitySectionLink({
     name: "unified-inbox",
-    href: `/u/${encodeURIComponent(user.username)}/messages/unified`,
+    href,
     title: name,
     text: name,
     icon: "inbox",
