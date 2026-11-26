@@ -7,3 +7,9 @@ unified_inbox_name:
 personal_inbox_name:
   default: ""
   description: "Tag label for messages from the personal inbox. Leave empty for the default (\"Personal\")."
+show_in_messages_dropdown:
+  default: true
+  description: "Add the unified inbox to the inbox dropdown on the messages page. Disable if the messages page breaks."
+show_in_sidebar:
+  default: true
+  description: "Add a link to the unified inbox in the sidebar community section."
