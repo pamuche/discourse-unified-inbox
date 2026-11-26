@@ -1,0 +1,10 @@
+en:
+  unified_inbox:
+    title: "All inboxes"
+    personal: "Personal"
+    empty: "No messages in any inbox."
+    load_more: "Load more"
+    loading: "Loading…"
+    topic: "Topic"
+    replies: "Replies"
+    activity: "Activity"

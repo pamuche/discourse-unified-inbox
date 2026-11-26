@@ -1,0 +1,8 @@
+{
+  "name": "Unified Inbox",
+  "component": true,
+  "about_url": "",
+  "license_url": "",
+  "minimum_discourse_version": "3.2.0",
+  "modifiers": {}
+}

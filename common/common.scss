@@ -1,0 +1,26 @@
+.unified-inbox {
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em;
+    margin-top: 0.2em;
+  }
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    font-size: var(--font-down-2);
+    padding: 0.1em 0.5em;
+    border-radius: var(--d-border-radius, 4px);
+    background: var(--tertiary-very-low);
+    color: var(--tertiary);
+    .d-icon { font-size: 0.85em; }
+    &.--personal {
+      background: var(--primary-very-low);
+      color: var(--primary-medium);
+    }
+  }
+  .posters img { margin-right: 2px; }
+  &__more { margin: 1em 0; }
+  &__empty { padding: 1em 0; color: var(--primary-medium); }
+}

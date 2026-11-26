@@ -1,0 +1,10 @@
+de:
+  unified_inbox:
+    title: "Alle Posteingänge"
+    personal: "Persönlich"
+    empty: "Keine Nachrichten in den Posteingängen."
+    load_more: "Mehr laden"
+    loading: "Wird geladen…"
+    topic: "Thema"
+    replies: "Antworten"
+    activity: "Aktivität"
